@@ -1,0 +1,8 @@
+model ExpenseCategory {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  color     String    @unique
+  expenses  Expense[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}

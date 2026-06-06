@@ -1,0 +1,20 @@
+model Expense {
+  id          String      @id @default(cuid())
+  type        ExpenseType
+  amount      Decimal
+  description String? 
+
+  categoryId String
+  category   ExpenseCategory @relation(references: [id], fields: [categoryId])
+
+  userId String
+  user   User   @relation(references: [id], fields: [userId])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum ExpenseType {
+  In
+  Out
+}
