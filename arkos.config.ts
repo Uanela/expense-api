@@ -1,25 +1,28 @@
-import { defineConfig } from "arkos/config"
+import { defineConfig } from "arkos/config";
 
 const arkosConfig = defineConfig({
   authentication: {
-    mode: 'static',
+    mode: "static",
     login: {
-      allowedUsernames: ['email'],
-    }
+      allowedUsernames: ["email"],
+    },
   },
   routers: {
-    strict: "no-bulk"
+    strict: "no-bulk",
   },
   validation: {
-    resolver: 'zod'
+    resolver: "zod",
   },
   swagger: {
-    mode: 'zod',
+    mode: "zod",
     strict: false,
   },
   middlewares: {
-    cors: {},
+    cors: {
+      credentials: true,
+      origin: true,
+    },
   },
-})
+});
 
-export default arkosConfig
+export default arkosConfig;
